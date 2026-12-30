@@ -90,6 +90,7 @@ export const AboutSection: React.FC = () => {
                 <img
                   src="/assets/company/inspection-workbench.webp"
                   alt={`${company.name} Precision Metrology Workshop`}
+                  decoding="async"
                   className="w-full h-auto object-cover max-h-[480px] transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />

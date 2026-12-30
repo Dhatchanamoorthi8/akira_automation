@@ -224,6 +224,7 @@ export const InstrumentsFixturesGallery: React.FC = () => {
                           <img
                             src={item.image}
                             alt={item.name}
+                            decoding="async"
                             className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover/img:scale-105"
                             loading="lazy"
                           />

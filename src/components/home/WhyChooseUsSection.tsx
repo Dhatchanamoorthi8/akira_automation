@@ -98,6 +98,7 @@ export const WhyChooseUsSection: React.FC = () => {
                 <img
                   src="/assets/solutions/air-gauging-inspection.webp"
                   alt={`${company.name} Precision Inspection`}
+                  decoding="async"
                   className="w-full h-auto object-cover max-h-[500px] transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />

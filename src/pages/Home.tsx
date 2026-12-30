@@ -1,20 +1,21 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { SEOHead } from '../components/layout/SEOHead';
 import { Hero } from '../components/home/Hero';
 import { TrustStrip } from '../components/home/TrustStrip';
-import { AboutSection } from '../components/home/AboutSection';
-import { SolutionsGrid } from '../components/home/SolutionsGrid';
-import { FeaturedProducts } from '../components/home/FeaturedProducts';
-import { MultigaugingShowcase } from '../components/home/MultigaugingShowcase';
-import { CustomerBenefits } from '../components/home/CustomerBenefits';
-import { IndustriesSection } from '../components/home/IndustriesSection';
-import { AutomationSection } from '../components/home/AutomationSection';
-import { WhyChooseUsSection } from '../components/home/WhyChooseUsSection';
-import { ServiceSupportSection } from '../components/home/ServiceSupportSection';
-import { InstrumentsFixturesGallery } from '../components/home/InstrumentsFixturesGallery';
-import { EnquiryCTA } from '../components/home/EnquiryCTA';
-import { ContactSection } from '../components/home/ContactSection';
 import { createOrganizationSchema, createWebSiteSchema } from '../config/seo';
+
+const AboutSection = lazy(() => import('../components/home/AboutSection').then(m => ({ default: m.AboutSection })));
+const SolutionsGrid = lazy(() => import('../components/home/SolutionsGrid').then(m => ({ default: m.SolutionsGrid })));
+const FeaturedProducts = lazy(() => import('../components/home/FeaturedProducts').then(m => ({ default: m.FeaturedProducts })));
+const MultigaugingShowcase = lazy(() => import('../components/home/MultigaugingShowcase').then(m => ({ default: m.MultigaugingShowcase })));
+const CustomerBenefits = lazy(() => import('../components/home/CustomerBenefits').then(m => ({ default: m.CustomerBenefits })));
+const IndustriesSection = lazy(() => import('../components/home/IndustriesSection').then(m => ({ default: m.IndustriesSection })));
+const AutomationSection = lazy(() => import('../components/home/AutomationSection').then(m => ({ default: m.AutomationSection })));
+const WhyChooseUsSection = lazy(() => import('../components/home/WhyChooseUsSection').then(m => ({ default: m.WhyChooseUsSection })));
+const ServiceSupportSection = lazy(() => import('../components/home/ServiceSupportSection').then(m => ({ default: m.ServiceSupportSection })));
+const InstrumentsFixturesGallery = lazy(() => import('../components/home/InstrumentsFixturesGallery').then(m => ({ default: m.InstrumentsFixturesGallery })));
+const EnquiryCTA = lazy(() => import('../components/home/EnquiryCTA').then(m => ({ default: m.EnquiryCTA })));
+const ContactSection = lazy(() => import('../components/home/ContactSection').then(m => ({ default: m.ContactSection })));
 
 export const Home: React.FC = () => {
   const homeSchemas = [
@@ -39,7 +40,8 @@ export const Home: React.FC = () => {
       <TrustStrip />
 
       {/* 3. About Us */}
-      <AboutSection />
+      <Suspense fallback={null}>
+        <AboutSection />
 
       {/* 4. Core Solutions */}
       <SolutionsGrid />
@@ -73,6 +75,7 @@ export const Home: React.FC = () => {
 
       {/* 14. Contact Section */}
       <ContactSection />
+      </Suspense>
     </>
   );
 };

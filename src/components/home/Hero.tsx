@@ -39,6 +39,8 @@ export const Hero: React.FC = () => {
         <img
           src="/assets/hero/desktop-hero-precision-gauging.webp"
           alt="Akira Precision Automation Precision Gauging Station"
+          fetchPriority="high"
+          decoding="async"
           className="w-full h-full object-cover object-[center_right] filter contrast-125 grayscale-[20%]"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-industrial-dark via-industrial-dark/80 via-20% to-transparent" />
@@ -62,7 +64,7 @@ export const Hero: React.FC = () => {
             >
               <span>ISO 9001 CERTIFIED</span>
               <span className="w-1 h-1 rounded-full bg-slate-600" />
-              <span className="text-industrial-primary">PRECISION METROLOGY</span>
+              <span className="text-sky-400">PRECISION METROLOGY</span>
               <span className="w-1 h-1 rounded-full bg-slate-600 hidden sm:block" />
               <span className="hidden sm:block">OEM / AUTOMOTIVE</span>
             </motion.div>
@@ -84,7 +86,12 @@ export const Hero: React.FC = () => {
             </motion.p>
 
             {/* Mobile Visual (inserted in DOM order for mobile flow) */}
-            <div className="lg:hidden relative mt-2 mb-2 border border-slate-800 bg-slate-900 group cursor-pointer" onClick={handleInspectImage}>
+            <button
+              type="button"
+              onClick={handleInspectImage}
+              aria-label="Inspect Automated Multi-Gauging & Metrology Inspection Station"
+              className="lg:hidden relative mt-2 mb-2 border border-slate-800 bg-slate-900 group cursor-pointer w-full text-left"
+            >
               <img
                 src="/assets/hero/desktop-hero-precision-gauging.webp"
                 alt="Automated Multi-Gauging & Metrology Inspection Station"
@@ -106,7 +113,7 @@ export const Hero: React.FC = () => {
                 </div>
                 <div className="w-8 h-px bg-industrial-primary mr-3.5" />
               </div>
-            </div>
+            </button>
 
             {/* CTAs */}
             <motion.div
