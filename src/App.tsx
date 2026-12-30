@@ -10,18 +10,20 @@ import { ProtectedRoute } from './auth/ProtectedRoute';
 
 // Direct import for the primary landing page to maximize first contentful paint
 import { Home } from './pages/Home';
+import {
+  About,
+  Solutions,
+  Products,
+  ProductDetail,
+  Industries,
+  Services,
+  WhyChooseUs,
+  Contact,
+  PrivacyPolicy,
+  Terms,
+} from './routes/publicPages';
 
 // Lazy-loaded secondary routes for optimized route-level code splitting
-const About = lazy(() => import('./pages/About').then(m => ({ default: m.About })));
-const Solutions = lazy(() => import('./pages/Solutions').then(m => ({ default: m.Solutions })));
-const Products = lazy(() => import('./pages/Products').then(m => ({ default: m.Products })));
-const ProductDetail = lazy(() => import('./pages/ProductDetail').then(m => ({ default: m.ProductDetail })));
-const Industries = lazy(() => import('./pages/Industries').then(m => ({ default: m.Industries })));
-const Services = lazy(() => import('./pages/Services').then(m => ({ default: m.Services })));
-const WhyChooseUs = lazy(() => import('./pages/WhyChooseUs').then(m => ({ default: m.WhyChooseUs })));
-const Contact = lazy(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
-const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy').then(m => ({ default: m.PrivacyPolicy })));
-const Terms = lazy(() => import('./pages/Terms').then(m => ({ default: m.Terms })));
 const NotFound = lazy(() => import('./pages/NotFound').then(m => ({ default: m.NotFound })));
 const EnquiryModal = lazy(() => import('./components/common/EnquiryModal').then(m => ({ default: m.EnquiryModal })));
 const ImageViewerModal = lazy(() => import('./components/common/ImageViewerModal').then(m => ({ default: m.ImageViewerModal })));

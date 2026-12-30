@@ -173,12 +173,15 @@ export const Products: React.FC = () => {
               >
                 <img
                   src="/assets/products/products-hero-catalogue.webp"
+                  srcSet="/assets/products/products-hero-catalogue-800.webp 800w, /assets/products/products-hero-catalogue.webp 1376w"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
                   alt="Akira Precision Metrology Product Lineup & Displays"
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
                   onError={(e) => {
                     const target = e.currentTarget;
+                    target.removeAttribute('srcset'); // otherwise it overrides the fallback src
                     if (!target.src.includes('.jpg')) {
                       target.src = '/assets/products/products-hero-catalogue.jpg';
                     } else if (!target.src.includes('tri-colour-display-stand')) {

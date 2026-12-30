@@ -27,6 +27,7 @@ export const AutomationSection: React.FC = () => {
                 <img
                   src="/assets/solutions/automation-cell.webp"
                   alt="Multi-Gauging Automation Station with Robotic Integration"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />

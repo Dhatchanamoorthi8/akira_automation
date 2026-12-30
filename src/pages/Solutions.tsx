@@ -302,12 +302,15 @@ export const Solutions: React.FC = () => {
               >
                 <img
                   src={selectedSolution?.image || '/assets/solutions/solutions-hero-multigauge.webp'}
+                  srcSet={selectedSolution?.image ? undefined : '/assets/solutions/solutions-hero-multigauge-800.webp 800w, /assets/solutions/solutions-hero-multigauge.webp 1376w'}
+                  sizes="(min-width: 1024px) 40vw, 100vw"
                   alt={selectedSolution?.title || 'Automated Multi-Gauging & Turnkey Inspection Cell'}
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
                   onError={(e) => {
                     const target = e.currentTarget;
+                    target.removeAttribute('srcset'); // otherwise it overrides the fallback src
                     if (!target.src.includes('.jpg')) {
                       target.src = '/assets/solutions/solutions-hero-multigauge.jpg';
                     } else if (!target.src.includes('air-gauging-bench')) {

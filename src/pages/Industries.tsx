@@ -275,12 +275,15 @@ export const Industries: React.FC = () => {
               >
                 <img
                   src="/assets/industries/industries-hero-metrology.webp"
+                  srcSet="/assets/industries/industries-hero-metrology-800.webp 800w, /assets/industries/industries-hero-metrology.webp 1200w"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
                   alt="Industrial Metrology & Multi-Gauging Quality Inspection Cell"
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
                   onError={(e) => {
                     const target = e.currentTarget;
+                    target.removeAttribute('srcset'); // otherwise it overrides the fallback src
                     if (!target.src.includes('.jpg')) {
                       target.src = '/assets/industries/industries-hero-metrology.jpg';
                     } else if (!target.src.includes('hero-lab-gauging.webp')) {

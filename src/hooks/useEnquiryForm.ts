@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { flushSync } from 'react-dom';
 import { EnquiryFormData } from '../types';
 import { emailService } from '../services/emailService';
 import { enquiryService } from '../services/enquiryService';
@@ -15,6 +16,13 @@ const initialFormState: EnquiryFormData = {
   specificProduct: '',
   requirement: '',
   message: '',
+};
+
+/** Focuses an element and centres it, clear of the sticky header. */
+export const revealAndFocus = (target: unknown) => {
+  if (!(target instanceof HTMLElement)) return;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView?.({ block: 'center' });
 };
 
 export interface UseEnquiryFormOptions {
@@ -57,7 +65,7 @@ export function useEnquiryForm(options: UseEnquiryFormOptions = {}) {
     });
   }, []);
 
-  const validate = useCallback((): boolean => {
+  const validate = useCallback((): Record<string, string> => {
     const errs: Record<string, string> = {};
 
     if (!formData.name.trim()) {
@@ -84,8 +92,7 @@ export function useEnquiryForm(options: UseEnquiryFormOptions = {}) {
       errs.message = 'Please describe your gauging or fixture requirement';
     }
 
-    setErrors(errs);
-    return Object.keys(errs).length === 0;
+    return errs;
   }, [formData]);
 
   const resetForm = useCallback(() => {
@@ -100,14 +107,22 @@ export function useEnquiryForm(options: UseEnquiryFormOptions = {}) {
     e.preventDefault();
     if (isSubmitting) return;
 
+    const errs = validate();
+    const [firstInvalidField] = Object.keys(errs);
+    if (firstInvalidField) {
+      const form = e.currentTarget as HTMLFormElement;
+      // Render the messages first so screen readers announce them with the field
+      flushSync(() => setErrors(errs));
+      revealAndFocus(form.elements.namedItem(firstInvalidField));
+      return;
+    }
+
     // Accidental double-click throttling (2-second window)
     const now = Date.now();
     if (now - lastSubmitTimeRef.current < 2000) {
       return;
     }
     lastSubmitTimeRef.current = now;
-
-    if (!validate()) return;
 
     setIsSubmitting(true);
     setServerError(null);
@@ -147,6 +162,7 @@ export function useEnquiryForm(options: UseEnquiryFormOptions = {}) {
         onSuccess();
       }
     } catch (err: unknown) {
+      lastSubmitTimeRef.current = 0; // Let the visitor retry a failed send straight away
       const fallbackUrl = emailService.generateMailtoFallback(formData);
       setMailtoFallbackUrl(fallbackUrl);
       const recipient = emailService.getRecipientEmail();

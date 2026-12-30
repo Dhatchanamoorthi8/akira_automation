@@ -66,6 +66,7 @@ export const IndustriesSection: React.FC = () => {
                           <img
                             src={ind.image}
                             alt={ind.name}
+                            decoding="async"
                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-80"
                             loading="lazy"
                           />

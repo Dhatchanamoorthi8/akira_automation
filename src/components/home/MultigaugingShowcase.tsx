@@ -110,6 +110,8 @@ export const MultigaugingShowcase: React.FC = () => {
                 <img
                   src="/assets/multigauging/engine-block-liner-station.webp"
                   alt="Engine Block Liner Bore Multigauging Station"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto object-contain rounded-xl max-h-[460px] transition-transform duration-500 group-hover:scale-[1.02]"
                 />
                 {!shouldReduceMotion && (
@@ -260,6 +262,8 @@ export const MultigaugingShowcase: React.FC = () => {
                 <img
                   src="/assets/multigauging/camshaft-multigauging-station.webp"
                   alt="Camshaft Dia Multigauging Station"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto object-contain rounded-xl max-h-[380px] transition-transform duration-500 group-hover:scale-[1.02]"
                 />
                 <div className="absolute bottom-4 right-4 z-10">
@@ -274,6 +278,8 @@ export const MultigaugingShowcase: React.FC = () => {
                   <img
                     src="/assets/multigauging/camshaft-fixture-cad.webp"
                     alt="Camshaft Fixture CAD"
+                    loading="lazy"
+                    decoding="async"
                     className="w-16 h-12 object-contain bg-white rounded p-1"
                   />
                   <div className="text-xs">
