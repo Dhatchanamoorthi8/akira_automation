@@ -16,6 +16,7 @@ import { ProductFeatures } from '../components/products/ProductFeatures';
 import { RelatedProducts } from '../components/products/RelatedProducts';
 import { SectionReveal } from '../components/animation/SectionReveal';
 import { Reveal } from '../components/animation/Reveal';
+import { getPrefetchedProduct } from './productPrefetch';
 import { useCompanyEmails } from '../hooks/useCompanyEmails';
 import { createBreadcrumbSchema, createProductSchema, createFAQSchema } from '../config/seo';
 
@@ -24,9 +25,9 @@ export const ProductDetail: React.FC = () => {
   const { openEnquiry } = useEnquiry();
   const emails = useCompanyEmails();
 
-  const [product, setProduct] = useState<Product | null | undefined>(undefined);
+  const [product, setProduct] = useState<Product | null | undefined>(() => getPrefetchedProduct(slug));
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isLoading, setIsLoading] = useState<boolean>(() => !getPrefetchedProduct(slug));
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -38,23 +39,25 @@ export const ProductDetail: React.FC = () => {
     }
 
     let isMounted = true;
-    setIsLoading(true);
+    const prefetched = getPrefetchedProduct(slug);
+    if (!prefetched) setIsLoading(true);
 
-    productService.getProductBySlug(slug).then(async (foundProduct) => {
+    const loadProduct = prefetched
+      ? Promise.resolve(prefetched)
+      : productService.getProductBySlug(slug);
+
+    loadProduct.then(async (foundProduct) => {
       if (!isMounted) return;
 
+      setProduct(foundProduct ?? null);
+      setRelatedProducts([]);
+      setIsLoading(false);
+
       if (foundProduct) {
-        setProduct(foundProduct);
-        try {
-          const related = await productService.getRelatedProducts(foundProduct);
-          if (isMounted) setRelatedProducts(related);
-        } catch {
-          if (isMounted) setRelatedProducts([]);
-        }
-      } else {
-        setProduct(null);
+        // Related products sit at the bottom of the page, so they can arrive later
+        const related = await productService.getRelatedProducts(foundProduct).catch(() => []);
+        if (isMounted) setRelatedProducts(related);
       }
-      if (isMounted) setIsLoading(false);
     }).catch(() => {
       if (isMounted) {
         setProduct(null);

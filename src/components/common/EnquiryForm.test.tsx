@@ -1,9 +1,15 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, act } from '@testing-library/react';
+import { render, screen, act, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { EnquiryForm } from './EnquiryForm';
 import { emailService } from '../../services/emailService';
 import { enquiryService } from '../../services/enquiryService';
+
+// Pasting re-renders the form once per field; typing does it once per character
+const pasteInto = async (user: ReturnType<typeof userEvent.setup>, label: RegExp, text: string) => {
+  await user.click(screen.getByLabelText(label));
+  await user.paste(text);
+};
 
 describe('EnquiryForm Component', { timeout: 15000 }, () => {
   beforeEach(() => {
@@ -71,11 +77,11 @@ describe('EnquiryForm Component', { timeout: 15000 }, () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     render(<EnquiryForm />);
 
-    await user.type(screen.getByLabelText(/Full Name/i), 'Rajesh Kumar');
-    await user.type(screen.getByLabelText(/Company/i), 'Precision Auto Ltd');
-    await user.type(screen.getByLabelText(/Business Email/i), 'invalid-email-address');
-    await user.type(screen.getByLabelText(/Contact Number/i), '9876543210');
-    await user.type(screen.getByLabelText(/Technical Requirement/i), 'Checking liner bore roundness');
+    await pasteInto(user, /Full Name/i, 'Rajesh Kumar');
+    await pasteInto(user, /Company/i, 'Precision Auto Ltd');
+    await pasteInto(user, /Business Email/i, 'invalid-email-address');
+    await pasteInto(user, /Contact Number/i, '9876543210');
+    await pasteInto(user, /Technical Requirement/i, 'Checking liner bore roundness');
 
     const submitBtn = screen.getByRole('button', { name: /Submit Technical Enquiry/i });
     await user.click(submitBtn);
@@ -96,11 +102,11 @@ describe('EnquiryForm Component', { timeout: 15000 }, () => {
       />
     );
 
-    await user.type(screen.getByLabelText(/Full Name/i), 'Rajesh Sharma');
-    await user.type(screen.getByLabelText(/Company/i), 'Tata Motors Quality Division');
-    await user.type(screen.getByLabelText(/Business Email/i), 'rajesh.sharma@example.com');
-    await user.type(screen.getByLabelText(/Contact Number/i), '+91 9876543210');
-    await user.type(screen.getByLabelText(/Technical Requirement/i), 'Looking for automated multi-gauging fixtures for engine block liners.');
+    await pasteInto(user, /Full Name/i, 'Rajesh Sharma');
+    await pasteInto(user, /Company/i, 'Tata Motors Quality Division');
+    await pasteInto(user, /Business Email/i, 'rajesh.sharma@example.com');
+    await pasteInto(user, /Contact Number/i, '+91 9876543210');
+    await pasteInto(user, /Technical Requirement/i, 'Looking for automated multi-gauging fixtures for engine block liners.');
 
     const submitBtn = screen.getByRole('button', { name: /Submit Technical Enquiry/i });
     await user.click(submitBtn);
@@ -127,11 +133,11 @@ describe('EnquiryForm Component', { timeout: 15000 }, () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     render(<EnquiryForm />);
 
-    await user.type(screen.getByLabelText(/Full Name/i), 'Ramesh V');
-    await user.type(screen.getByLabelText(/Company/i), 'Lucas TVS');
-    await user.type(screen.getByLabelText(/Business Email/i), 'ramesh@lucastvs.com');
-    await user.type(screen.getByLabelText(/Contact Number/i), '+91 9876543211');
-    await user.type(screen.getByLabelText(/Technical Requirement/i), 'Brake caliper bore checking gauge.');
+    await pasteInto(user, /Full Name/i, 'Ramesh V');
+    await pasteInto(user, /Company/i, 'Lucas TVS');
+    await pasteInto(user, /Business Email/i, 'ramesh@lucastvs.com');
+    await pasteInto(user, /Contact Number/i, '+91 9876543211');
+    await pasteInto(user, /Technical Requirement/i, 'Brake caliper bore checking gauge.');
 
     const submitBtn = screen.getByRole('button', { name: /Submit Technical Enquiry/i });
     await user.click(submitBtn);
@@ -150,11 +156,11 @@ describe('EnquiryForm Component', { timeout: 15000 }, () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     render(<EnquiryForm />);
 
-    await user.type(screen.getByLabelText(/Full Name/i), 'Amit Patel');
-    await user.type(screen.getByLabelText(/Company/i), 'Bosch India');
-    await user.type(screen.getByLabelText(/Business Email/i), 'amit.patel@bosch.com');
-    await user.type(screen.getByLabelText(/Contact Number/i), '9876543210');
-    await user.type(screen.getByLabelText(/Technical Requirement/i), 'Air ring gauge calibration masters');
+    await pasteInto(user, /Full Name/i, 'Amit Patel');
+    await pasteInto(user, /Company/i, 'Bosch India');
+    await pasteInto(user, /Business Email/i, 'amit.patel@bosch.com');
+    await pasteInto(user, /Contact Number/i, '9876543210');
+    await pasteInto(user, /Technical Requirement/i, 'Air ring gauge calibration masters');
 
     await user.click(screen.getByRole('button', { name: /Submit Technical Enquiry/i }));
 
@@ -170,5 +176,80 @@ describe('EnquiryForm Component', { timeout: 15000 }, () => {
     // Form inputs should be visible again and cleared
     expect(screen.getByLabelText(/Full Name/i)).toBeInTheDocument();
     expect((screen.getByLabelText(/Full Name/i) as HTMLInputElement).value).toBe('');
+  });
+
+  const fillValidForm = () => {
+    const values: [RegExp, string][] = [
+      [/Full Name/i, 'Rajesh Kumar'],
+      [/Company/i, 'Precision Auto Ltd'],
+      [/Business Email/i, 'rajesh@example.com'],
+      [/Contact Number/i, '9876543210'],
+      [/Technical Requirement/i, 'Liner bore gauge'],
+    ];
+    values.forEach(([label, value]) =>
+      fireEvent.change(screen.getByLabelText(label), { target: { value } })
+    );
+  };
+
+  const submit = async () => {
+    await act(async () => {
+      fireEvent.submit(screen.getByRole('form'));
+    });
+  };
+
+  it('sends an enquiry resubmitted immediately after fixing a validation error', async () => {
+    render(<EnquiryForm />);
+    fillValidForm();
+    fireEvent.change(screen.getByLabelText(/Business Email/i), { target: { value: 'bad' } });
+    await submit();
+    expect(enquiryService.createEnquiry).not.toHaveBeenCalled();
+
+    fireEvent.change(screen.getByLabelText(/Business Email/i), { target: { value: 'rajesh@example.com' } });
+    await submit();
+
+    expect(enquiryService.createEnquiry).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(/Technical Inquiry Dispatched/i)).toBeInTheDocument();
+  });
+
+  it('allows an immediate retry after a failed send', async () => {
+    vi.mocked(enquiryService.createEnquiry).mockResolvedValueOnce({ enquiry: null, error: 'Offline.' });
+    render(<EnquiryForm />);
+    fillValidForm();
+    await submit();
+    await submit();
+
+    expect(enquiryService.createEnquiry).toHaveBeenCalledTimes(2);
+    expect(screen.getByText(/Technical Inquiry Dispatched/i)).toBeInTheDocument();
+  });
+
+  it('sends only once when submitted twice in a row', async () => {
+    render(<EnquiryForm />);
+    fillValidForm();
+    await act(async () => {
+      const form = screen.getByRole('form');
+      fireEvent.submit(form);
+      fireEvent.submit(form);
+    });
+
+    expect(enquiryService.createEnquiry).toHaveBeenCalledTimes(1);
+  });
+
+  it('moves focus to the first invalid field', async () => {
+    render(<EnquiryForm />);
+    fillValidForm();
+    fireEvent.change(screen.getByLabelText(/Business Email/i), { target: { value: '' } });
+    fireEvent.change(screen.getByLabelText(/Technical Requirement/i), { target: { value: '' } });
+    await submit();
+
+    expect(screen.getByLabelText(/Business Email/i)).toHaveFocus();
+  });
+
+  it('moves focus to the error message when sending fails', async () => {
+    vi.mocked(enquiryService.createEnquiry).mockResolvedValueOnce({ enquiry: null, error: 'Offline.' });
+    render(<EnquiryForm />);
+    fillValidForm();
+    await submit();
+
+    expect(screen.getByRole('alert')).toHaveFocus();
   });
 });

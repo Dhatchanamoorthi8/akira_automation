@@ -164,12 +164,15 @@ export const About: React.FC = () => {
               >
                 <img
                   src="/assets/about/about-hero-facility.webp"
+                  srcSet="/assets/about/about-hero-facility-800.webp 800w, /assets/about/about-hero-facility.webp 1376w"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
                   alt="Akira Advanced Metrology Center & Calibration Facility"
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
                   onError={(e) => {
                     const target = e.currentTarget;
+                    target.removeAttribute('srcset'); // otherwise it overrides the fallback src
                     if (!target.src.includes('.jpg')) {
                       target.src = '/assets/about/about-hero-facility.jpg';
                     } else if (!target.src.includes('inspection-workbench')) {

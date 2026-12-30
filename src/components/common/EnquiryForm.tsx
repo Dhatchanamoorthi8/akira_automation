@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   Form,
   TextField,
@@ -27,7 +27,7 @@ import {
   RotateCcw,
   Check,
 } from 'lucide-react';
-import { useEnquiryForm } from '../../hooks/useEnquiryForm';
+import { revealAndFocus, useEnquiryForm } from '../../hooks/useEnquiryForm';
 import { productCategories } from '../../data/productSummaries';
 import { industries } from '../../data/industries';
 
@@ -61,6 +61,11 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
     preselectedProduct,
     onSuccess: onSubmitted,
   });
+
+  const serverErrorRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (serverError) revealAndFocus(serverErrorRef.current);
+  }, [serverError]);
 
   const categories = productCategories.filter((c) => c.slug !== 'all');
 
@@ -138,7 +143,9 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
     >
       {serverError && (
         <div
-          className="p-4 rounded-xl bg-red-50/90 border border-red-200 text-tolerance-red text-xs space-y-2 animate-in fade-in duration-200 shadow-xs"
+          ref={serverErrorRef}
+          tabIndex={-1}
+          className="p-4 rounded-xl bg-red-50/90 border border-red-200 text-tolerance-red text-xs space-y-2 animate-in fade-in duration-200 shadow-xs focus:outline-none"
           role="alert"
         >
           <div className="flex items-start gap-2">
